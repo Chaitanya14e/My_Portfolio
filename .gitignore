@@ -4,3 +4,4 @@ backend/.env
 frontend/.env
 dist/
 *.log
+Prompt.md
