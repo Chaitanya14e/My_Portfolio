@@ -1,37 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 const controlClass = 'grid size-11 place-items-center rounded-full border border-slate-800 bg-[#0D121C] text-slate-200 cursor-pointer hover:border-[#E2A856] aria-disabled:cursor-default aria-disabled:opacity-40';
 
 export default function ProjectsSection({ featured, projectCount, onSelectProject }) {
   const panelRef = useRef(null);
-  const wheelLockUntil = useRef(0);
-  const [showIndex, setShowIndex] = useState(false);
+  const progressRef = useRef(0);
+  const [progress, setProgress] = useState(0);
+
+  const moveTo = useCallback((position) => {
+    progressRef.current = position;
+    setProgress(position);
+  }, []);
 
   useEffect(() => {
     const panel = panelRef.current;
     const desktopPointer = window.matchMedia('(min-width: 48rem) and (hover: hover) and (pointer: fine)');
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     function handleWheel(event) {
-      if (!desktopPointer.matches || !event.cancelable || event.ctrlKey || event.shiftKey ||
-        Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (!desktopPointer.matches || reducedMotion.matches || !event.cancelable ||
+        event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
 
-      const now = performance.now();
-      const next = event.deltaY > 0;
-      if (now < wheelLockUntil.current) {
-        event.preventDefault();
-        return;
-      }
-      if (next === showIndex) return;
-
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? panel.clientWidth
+        : 1;
+      const travel = panel.clientWidth + 16;
+      const delta = (event.deltaY * unit * 1.5) / travel;
+      const next = Math.max(0, Math.min(1, progressRef.current + delta));
+      if (next === progressRef.current) return;
       event.preventDefault();
-      wheelLockUntil.current = now + 420;
-      setShowIndex(next);
+      moveTo(next);
     }
 
     panel.addEventListener('wheel', handleWheel, { passive: false });
     return () => panel.removeEventListener('wheel', handleWheel);
-  }, [showIndex]);
+  }, [moveTo]);
 
   return (
     <section id="projects" aria-labelledby="featured-title" className="border-b border-slate-800/60 py-16 sm:py-24">
@@ -41,16 +46,22 @@ export default function ProjectsSection({ featured, projectCount, onSelectProjec
             Featured projects
           </h2>
           <div className="featured-controls hidden items-center gap-2">
-            <button type="button" onClick={() => setShowIndex(false)} aria-disabled={!showIndex} aria-label="Show featured project cards" className={controlClass}>
+            <button type="button" onClick={() => moveTo(0)} aria-disabled={progress === 0} aria-label="Show featured project cards" className={controlClass}>
               <ArrowLeft className="size-4" />
             </button>
-            <button type="button" onClick={() => setShowIndex(true)} aria-disabled={showIndex} aria-label="Show more projects" className={controlClass}>
+            <button type="button" onClick={() => moveTo(1)} aria-disabled={progress === 1} aria-label="Show more projects" className={controlClass}>
               <ArrowRight className="size-4" />
             </button>
           </div>
         </div>
 
-        <div ref={panelRef} className="featured-projects grid gap-4 overflow-clip" data-show-index={showIndex}>
+        <div
+          ref={panelRef}
+          className="featured-projects grid gap-4 overflow-clip"
+          style={{ '--featured-progress': progress }}
+          data-at-start={progress === 0}
+          data-at-end={progress === 1}
+        >
           <div className="featured-project-row grid gap-4">
             {featured.map((project) => (
               <article key={project.repoName} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-800 bg-[#0D121C] p-5">
@@ -86,7 +97,9 @@ export default function ProjectsSection({ featured, projectCount, onSelectProjec
             </a>
           </div>
         </div>
-        <p role="status" className="sr-only">{showIndex ? 'More projects' : 'Three featured projects'}</p>
+        <p role="status" className="sr-only">
+          {progress === 1 ? 'More projects' : progress === 0 ? 'Three featured projects' : ''}
+        </p>
       </div>
     </section>
   );

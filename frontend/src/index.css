@@ -65,21 +65,20 @@
   .featured-project-row,
   .featured-index-card {
     grid-area: 1 / 1;
-    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms;
+    transition: transform 160ms ease-out, visibility 160ms;
   }
 
   .featured-project-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    transform: translateX(calc((100% + 1rem) * var(--featured-progress)));
   }
 
-  .featured-projects[data-show-index="false"] .featured-index-card {
-    transform: translateX(calc(-100% - 1rem));
-    visibility: hidden;
-    pointer-events: none;
+  .featured-index-card {
+    transform: translateX(calc((100% + 1rem) * (var(--featured-progress) - 1)));
   }
 
-  .featured-projects[data-show-index="true"] .featured-project-row {
-    transform: translateX(calc(100% + 1rem));
+  .featured-projects[data-at-start="true"] .featured-index-card,
+  .featured-projects[data-at-end="true"] .featured-project-row {
     visibility: hidden;
     pointer-events: none;
   }
