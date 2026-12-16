@@ -6,7 +6,7 @@ import { syncGithubPortfolio } from '../lib/api';
 
 const CATEGORIES = ['All', 'AI & LLM', 'Computer Vision', 'Backend & APIs', 'Systems & DSA', 'Full-Stack'];
 
-export default function ProjectsArchivePage({ projects = [], onRefresh }) {
+export default function ProjectsArchivePage({ projects = [], loading, onRefresh }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [syncing, setSyncing] = useState(false);
@@ -52,7 +52,7 @@ export default function ProjectsArchivePage({ projects = [], onRefresh }) {
             All GitHub Repositories
           </h1>
           <p className="text-sm text-slate-400 mt-1.5">
-            {projects.length} curated engineering projects.
+            {loading && !projects.length ? 'Loading projects…' : `${projects.length} projects`}
           </p>
         </div>
 
@@ -120,7 +120,6 @@ export default function ProjectsArchivePage({ projects = [], onRefresh }) {
                 <p className="text-xs text-slate-400 mt-1">{project.tagline}</p>
               </div>
 
-              <p className="text-sm text-slate-300 leading-relaxed">{project.description}</p>
             </div>
 
             <div className="space-y-3 pt-3 border-t border-slate-800/70">

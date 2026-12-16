@@ -19,18 +19,18 @@ export default function ContactFooter({ profile, onOpenChat }) {
   };
 
   return (
-    <footer id="contact" className="portfolio-page min-h-screen flex flex-col justify-center py-24">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-        <div className="rounded-3xl bg-gradient-to-br from-[#111725] to-[#0B0F17] border border-slate-800/90 p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
+    <footer id="contact" className="py-16 sm:py-24">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        <div className="rounded-3xl bg-gradient-to-br from-[#111725] to-[#0B0F17] border border-slate-800/90 p-4 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="text-xs font-mono uppercase tracking-[0.22em] text-[#E2A856]">
               Get In Touch
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight">
-              Let&apos;s build reliable AI &amp; backend systems together.
+              Let&apos;s work together.
             </h2>
             <p className="text-sm sm:text-base text-slate-400 max-w-xl">
-              Available for Backend AI Engineering, Agentic RAG, and Full-Stack Software Engineering internships or collaborations.
+              Open to backend AI and full-stack internships or collaborations.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <a
@@ -89,14 +89,14 @@ export default function ContactFooter({ profile, onOpenChat }) {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
               <a
                 href={github}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-xl bg-[#080B11]/90 border border-slate-800 hover:border-slate-700 p-3.5 flex items-center gap-2.5 text-xs font-mono text-slate-200 transition-colors"
               >
-                <GithubIcon className="w-4 h-4 text-[#E2A856]" />
+                <GithubIcon className="w-4 h-4 shrink-0 text-[#E2A856]" />
                 GitHub
               </a>
               <a
@@ -105,7 +105,7 @@ export default function ContactFooter({ profile, onOpenChat }) {
                 rel="noreferrer"
                 className="rounded-xl bg-[#080B11]/90 border border-slate-800 hover:border-slate-700 p-3.5 flex items-center gap-2.5 text-xs font-mono text-slate-200 transition-colors"
               >
-                <LinkedinIcon className="w-4 h-4 text-[#E2A856]" />
+                <LinkedinIcon className="w-4 h-4 shrink-0 text-[#E2A856]" />
                 LinkedIn
               </a>
             </div>

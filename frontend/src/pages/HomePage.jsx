@@ -7,16 +7,21 @@ import GithubContributionsSection from '../components/GithubContributionsSection
 import SkillsSection from '../components/SkillsSection';
 import CertificationsSection from '../components/CertificationsSection';
 import ContactFooter from '../components/ContactFooter';
-import PageSection from '../components/PageSection';
 import SectionRail from '../components/SectionRail';
+import { selectFeaturedProjects } from '../lib/featuredProjects';
 
 export default function HomePage({
   data,
+  loading,
   onOpenResume,
   onOpenChat,
   onPreviewDoc,
   onSelectProject,
 }) {
+  const featured = selectFeaturedProjects(data.projects);
+  const featuredNames = new Set(featured.map((project) => project.repoName));
+  const indexProjects = data.projects.filter((project) => !featuredNames.has(project.repoName));
+
   return (
     <main className="relative">
       <SectionRail />
@@ -27,30 +32,14 @@ export default function HomePage({
         onOpenResume={onOpenResume}
         onOpenChat={onOpenChat}
       />
-      <PageSection>
-        <AboutEducationSection profile={data.profile} />
-      </PageSection>
-      <PageSection>
-        <ExperienceSection experiences={data.experiences} onPreviewDoc={onPreviewDoc} />
-      </PageSection>
-      <PageSection>
-        <ProjectsSection projects={data.projects} onSelectProject={onSelectProject} />
-      </PageSection>
-      <PageSection>
-        <ProjectsIndexSection projects={data.projects} onSelectProject={onSelectProject} />
-      </PageSection>
-      <PageSection>
-        <GithubContributionsSection githubStats={data.githubStats} />
-      </PageSection>
-      <PageSection>
-        <SkillsSection profile={data.profile} />
-      </PageSection>
-      <PageSection>
-        <CertificationsSection certifications={data.certifications} onPreviewDoc={onPreviewDoc} />
-      </PageSection>
-      <PageSection>
-        <ContactFooter profile={data.profile} onOpenChat={onOpenChat} />
-      </PageSection>
+      <AboutEducationSection profile={data.profile} />
+      <ExperienceSection experiences={data.experiences} loading={loading} onPreviewDoc={onPreviewDoc} />
+      <ProjectsSection featured={featured} projectCount={featured.length + indexProjects.length} onSelectProject={onSelectProject} />
+      <ProjectsIndexSection projects={indexProjects} loading={loading} onSelectProject={onSelectProject} />
+      <GithubContributionsSection githubStats={data.githubStats} />
+      <SkillsSection profile={data.profile} />
+      <CertificationsSection certifications={data.certifications} loading={loading} onPreviewDoc={onPreviewDoc} />
+      <ContactFooter profile={data.profile} onOpenChat={onOpenChat} />
     </main>
   );
 }

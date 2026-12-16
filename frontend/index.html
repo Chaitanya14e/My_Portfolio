@@ -14,10 +14,30 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <style>
+      html { background: #080b11; }
+      .startup-screen {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        padding: 1rem;
+        color: #e2a856;
+        font: 600 1rem system-ui, sans-serif;
+        text-align: center;
+      }
+      #root:not(:empty) + .startup-screen { display: none; }
+      .startup-screen span { display: block; margin-top: .5rem; color: #94a3b8; font-size: .875rem; }
+    </style>
   </head>
   <body class="bg-[#080B11] text-slate-100 antialiased selection:bg-[#E2A856] selection:text-[#080B11]">
     <div id="root"></div>
+    <div class="startup-screen" role="status">
+      <div>Chaitanya Arora <span>Loading portfolio…</span></div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

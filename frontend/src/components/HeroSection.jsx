@@ -87,8 +87,7 @@ export default function HeroSection({
               transition={{ duration: 0.6, delay: 0.25 }}
               className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl"
             >
-              {profile?.tagline ||
-                'Designing retrieval-grounded AI agents, low-latency backend architectures, and production-ready web systems.'}
+              I build RAG agents, APIs, and full-stack applications.
             </motion.p>
 
             <motion.div
@@ -186,6 +185,8 @@ export default function HeroSection({
               <div className="relative rounded-2xl overflow-hidden bg-[#080B11] aspect-[4/3]">
                 <motion.img
                   src={heroVisual}
+                  decoding="async"
+                  fetchPriority="high"
                   alt="Abstract neural data pipeline architecture"
                   animate={{ scale: [1.02, 1.06, 1.02] }}
                   transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
@@ -202,7 +203,7 @@ export default function HeroSection({
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B11] via-transparent to-transparent" />
 
                 {/* Clean metric strip overlaid at bottom */}
-                <div className="absolute bottom-3 inset-x-3 grid grid-cols-4 gap-2">
+                <div className="absolute bottom-3 inset-x-3 grid grid-cols-2 min-[480px]:grid-cols-4 gap-2">
                   {highlights.map((item) => (
                     <div
                       key={item.label}

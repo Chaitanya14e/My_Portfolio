@@ -1,75 +1,69 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import { fetchPortfolioBootstrap } from './lib/api';
+import { fetchPortfolioBootstrap, readCachedPortfolio } from './lib/api';
 import Navbar from './components/Navbar';
 import AmbientBackground from './components/AmbientBackground';
 import GlowingCursor from './components/GlowingCursor';
-import Preloader from './components/Preloader';
 import DocumentModal from './components/DocumentModal';
 import ProjectModal from './components/ProjectModal';
 import ChatbotWidget from './components/ChatbotWidget';
 import HomePage from './pages/HomePage';
-import ProjectsArchivePage from './pages/ProjectsArchivePage';
+const ProjectsArchivePage = lazy(() => import('./pages/ProjectsArchivePage'));
+
+const emptyPortfolio = {
+  profile: null,
+  experiences: [],
+  projects: [],
+  certifications: [],
+  githubStats: null,
+};
 
 export default function App() {
-  const [data, setData] = useState({
-    profile: null,
-    experiences: [],
-    projects: [],
-    certifications: [],
-    githubStats: null,
-  });
+  const [data, setData] = useState(() => readCachedPortfolio() || emptyPortfolio);
   const [loading, setLoading] = useState(true);
-  const [preloaderDone, setPreloaderDone] = useState(false);
   const [error, setError] = useState('');
   const [previewDoc, setPreviewDoc] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
 
-  const loadPortfolio = useCallback(async () => {
-    try {
-      setError('');
-      const payload = await fetchPortfolioBootstrap();
+  const loadPortfolio = useCallback((signal) => fetchPortfolioBootstrap({ signal })
+    .then((payload) => {
+      if (signal?.aborted) return;
       setData(payload);
-    } catch (err) {
-      setError(err.message || 'Failed to load portfolio data from API.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+      setError('');
+    })
+    .catch(() => {
+      if (!signal?.aborted) setError('Some portfolio details are temporarily unavailable.');
+    })
+    .finally(() => {
+      if (!signal?.aborted) setLoading(false);
+    }), []);
+
+  function refreshPortfolio() {
+    setLoading(true);
+    setError('');
+    return loadPortfolio();
+  }
 
   useEffect(() => {
-    let active = true;
-    fetchPortfolioBootstrap()
-      .then((payload) => {
-        if (active) setData(payload);
-      })
-      .catch((err) => {
-        if (active) setError(err.message || 'Failed to load portfolio data from API.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+    const controller = new AbortController();
+    loadPortfolio(controller.signal);
+    return () => controller.abort();
+  }, [loadPortfolio]);
 
-  const handleOpenResume = () => {
-    const resume = data.profile?.resume;
-    setPreviewDoc({
+  const handleOpenResume = () => setPreviewDoc({ kind: 'resume' });
+  const activeDocument = previewDoc?.kind === 'resume'
+    ? {
+      ...data.profile?.resume,
       title: 'Chaitanya Arora — Resume',
       subtitle: 'B.Tech CSE · Amity University, Noida',
-      previewUrl: resume?.previewUrl || '',
-    });
-  };
+      loading,
+    }
+    : previewDoc;
 
   return (
     <BrowserRouter>
       <div className="min-h-screen relative text-slate-100">
-        {!preloaderDone && (
-          <Preloader isReady={!loading} onComplete={() => setPreloaderDone(true)} />
-        )}
         <GlowingCursor />
         <AmbientBackground />
         <Navbar
@@ -79,8 +73,9 @@ export default function App() {
 
         {error && (
           <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-20">
-            <div className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs font-mono text-red-300">
-              Backend connection notice: {error}
+            <div role="status" className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-800 px-4 py-3 text-sm text-slate-300">
+              {error}
+              <button type="button" className="cursor-pointer text-[#E2A856] underline" onClick={refreshPortfolio}>Retry</button>
             </div>
           </div>
         )}
@@ -91,6 +86,7 @@ export default function App() {
             element={
               <HomePage
                 data={data}
+                loading={loading}
                 onOpenResume={handleOpenResume}
                 onOpenChat={() => setChatOpen(true)}
                 onPreviewDoc={setPreviewDoc}
@@ -101,16 +97,19 @@ export default function App() {
           <Route
             path="/projects"
             element={
-              <ProjectsArchivePage
-                projects={data.projects}
-                onRefresh={loadPortfolio}
-              />
+              <Suspense fallback={<p role="status" className="px-5 pt-24">Loading projects…</p>}>
+                <ProjectsArchivePage
+                  projects={data.projects}
+                  loading={loading}
+                  onRefresh={refreshPortfolio}
+                />
+              </Suspense>
             }
           />
         </Routes>
 
-        <DocumentModal doc={previewDoc} onClose={() => setPreviewDoc(null)} />
-        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        {activeDocument && <DocumentModal doc={activeDocument} onClose={() => setPreviewDoc(null)} />}
+        {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
         <ChatbotWidget isOpen={chatOpen} onToggle={setChatOpen} />
       </div>
     </BrowserRouter>

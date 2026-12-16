@@ -12,18 +12,20 @@
     color: #f1f5f9;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    scrollbar-gutter: stable;
   }
 
-  @media (min-width: 1024px) {
-    html {
-      scroll-snap-type: y proximity;
-    }
+  html:has(.portfolio-dialog[open]) {
+    overflow: hidden;
   }
 
   body {
     margin: 0;
     background-color: #080b11;
-    overflow-x: hidden;
+    overflow-wrap: anywhere;
   }
 
   h1, h2, h3, h4 {
@@ -35,8 +37,30 @@
   }
 }
 
-.portfolio-page {
-  scroll-snap-align: start;
+.portfolio-dialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - 1.5rem);
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  background: #0e131d;
+  color: #f1f5f9;
+  overflow: hidden;
+  box-shadow: 0 20px 60px #0009;
+}
+
+.portfolio-dialog::backdrop {
+  background: #000c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Subtle architectural grid background */

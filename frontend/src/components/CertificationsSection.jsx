@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 import { Award, ExternalLink, Eye, ShieldCheck } from 'lucide-react';
 
-export default function CertificationsSection({ certifications = [], onPreviewDoc }) {
+export default function CertificationsSection({ certifications = [], loading, onPreviewDoc }) {
   return (
-    <section id="credentials" className="portfolio-page min-h-screen flex flex-col justify-center py-24 border-b border-slate-800/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="credentials" className="border-b border-slate-800/60 py-16 sm:py-24">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -17,10 +17,11 @@ export default function CertificationsSection({ certifications = [], onPreviewDo
             <span>Certifications &amp; Honors</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight">
-            Verified credentials &amp; hackathons.
+            Certifications &amp; honors
           </h2>
         </motion.div>
 
+        {loading && !certifications.length && <p role="status" className="text-sm text-slate-400">Loading certifications…</p>}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {certifications.map((cert, idx) => (
             <motion.article
@@ -41,6 +42,7 @@ export default function CertificationsSection({ certifications = [], onPreviewDo
                         title: cert.title,
                         subtitle: `${cert.issuer} · ${cert.issuedDate || ''}`,
                         previewUrl: cert.previewUrl,
+                        cloudinaryUrl: cert.cloudinaryUrl,
                         verifyUrl: cert.verifyUrl,
                         credentialId: cert.credentialId,
                         issuedDate: cert.issuedDate,
@@ -52,6 +54,7 @@ export default function CertificationsSection({ certifications = [], onPreviewDo
                       src={cert.previewUrl}
                       alt={cert.title}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
                     />
                     <span className="absolute inset-0 bg-gradient-to-t from-[#080B11]/80 via-transparent to-transparent" />
@@ -77,9 +80,6 @@ export default function CertificationsSection({ certifications = [], onPreviewDo
                     <span>{cert.issuer}</span>
                   </p>
 
-                  {cert.summary && (
-                    <p className="text-xs text-slate-300 leading-relaxed pt-1">{cert.summary}</p>
-                  )}
                 </div>
               </div>
 
@@ -101,6 +101,7 @@ export default function CertificationsSection({ certifications = [], onPreviewDo
                           title: cert.title,
                           subtitle: `${cert.issuer} · ${cert.issuedDate || ''}`,
                           previewUrl: cert.previewUrl,
+                          cloudinaryUrl: cert.cloudinaryUrl,
                           verifyUrl: cert.verifyUrl,
                           credentialId: cert.credentialId,
                           issuedDate: cert.issuedDate,

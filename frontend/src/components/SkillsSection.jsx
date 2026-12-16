@@ -3,11 +3,10 @@ import { Cpu } from 'lucide-react';
 
 export default function SkillsSection({ profile }) {
   const skillGroups = profile?.skills || [];
-  const interests = profile?.areasOfInterest || [];
 
   return (
-    <section id="skills" className="portfolio-page min-h-screen flex flex-col justify-center py-24 border-b border-slate-800/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="skills" className="border-b border-slate-800/60 py-16 sm:py-24">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -20,7 +19,7 @@ export default function SkillsSection({ profile }) {
             <span>Technical Toolkit</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight">
-            Languages, AI frameworks &amp; infrastructure.
+            Skills
           </h2>
         </motion.div>
 
@@ -51,21 +50,6 @@ export default function SkillsSection({ profile }) {
           ))}
         </div>
 
-        {interests.length > 0 && (
-          <div className="mt-8 rounded-2xl bg-[#0E131D] border border-slate-800/80 p-5 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 mr-2">
-              Areas of Interest:
-            </span>
-            {interests.map((interest) => (
-              <span
-                key={interest}
-                className="text-xs font-medium px-3 py-1 rounded-full bg-[#E2A856]/10 border border-[#E2A856]/25 text-[#E2A856]"
-              >
-                {interest}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

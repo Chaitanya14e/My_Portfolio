@@ -2,13 +2,12 @@ import { motion } from 'framer-motion';
 import { Award, GraduationCap, User } from 'lucide-react';
 
 export default function AboutEducationSection({ profile }) {
-  const story = profile?.aboutStory || [];
   const education = profile?.education || [];
   const achievements = profile?.achievements || [];
 
   return (
-    <section id="about" className="portfolio-page min-h-screen flex flex-col justify-center py-24 border-b border-slate-800/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="about" className="border-b border-slate-800/60 py-16 sm:py-24">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -21,7 +20,7 @@ export default function AboutEducationSection({ profile }) {
             <span>About &amp; Education</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight">
-            Engineering with clarity, latency discipline &amp; grounded AI.
+            Backend AI &amp; computer science
           </h2>
         </motion.div>
 
@@ -34,13 +33,11 @@ export default function AboutEducationSection({ profile }) {
             transition={{ duration: 0.45 }}
             className="lg:col-span-6 space-y-6"
           >
-            <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-              {story.map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              I study computer science at Amity University, Noida, and build backend APIs and AI systems that retrieve and use source material.
+            </p>
 
-            <div className="rounded-2xl bg-[#0E131D] border border-slate-800/80 p-5 space-y-3.5">
+            {achievements.length > 0 && <div className="rounded-2xl bg-[#0E131D] border border-slate-800/80 p-5 space-y-3.5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E2A856]">
                 <Award className="w-4 h-4" />
                 <span>Key Achievements</span>
@@ -53,7 +50,7 @@ export default function AboutEducationSection({ profile }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </div>}
           </motion.div>
 
           {/* Education Timeline */}

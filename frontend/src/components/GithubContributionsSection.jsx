@@ -19,8 +19,8 @@ export default function GithubContributionsSection({ githubStats }) {
   const weeks = githubStats.weeks || [];
 
   return (
-    <section id="github" className="portfolio-page min-h-screen flex flex-col justify-center py-24 border-b border-slate-800/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="github" className="border-b border-slate-800/60 py-16 sm:py-24">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -34,7 +34,7 @@ export default function GithubContributionsSection({ githubStats }) {
               <span>GitHub Contributions</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight">
-              A year of consistent shipping.
+              GitHub activity
             </h2>
           </div>
 
@@ -49,7 +49,7 @@ export default function GithubContributionsSection({ githubStats }) {
           </a>
         </motion.div>
 
-        <div className="rounded-2xl bg-[#0E131D] border border-slate-800/80 p-6 space-y-6">
+        <div className="rounded-2xl bg-[#0E131D] border border-slate-800/80 p-3 sm:p-6 space-y-6">
           {/* Metrics Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="rounded-xl bg-[#080B11] border border-slate-800/80 p-4">
@@ -85,7 +85,7 @@ export default function GithubContributionsSection({ githubStats }) {
               <span>
                 {hoveredDay
                   ? `${hoveredDay.count} contribution${hoveredDay.count === 1 ? '' : 's'} on ${hoveredDay.date}`
-                  : 'Hover over any square to inspect daily activity'}
+                  : 'Contributions by day'}
               </span>
               <div className="flex items-center gap-1.5">
                 <span>Less</span>
@@ -98,16 +98,16 @@ export default function GithubContributionsSection({ githubStats }) {
               </div>
             </div>
 
-            <div className="overflow-x-auto pb-2">
-              <div className="inline-flex gap-[3px] min-w-max">
+            {weeks.length > 0 && (
+              <div className="grid max-w-[800px] gap-px sm:gap-0.5" style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
                 {weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[3px]">
+                  <div key={wIdx} className="flex min-w-0 flex-col gap-px sm:gap-0.5">
                     {(week.contributionDays || []).map((day) => (
                       <div
                         key={day.date}
                         onMouseEnter={() => setHoveredDay(day)}
                         onMouseLeave={() => setHoveredDay(null)}
-                        className={`w-3 h-3 rounded-[3px] transition-transform hover:scale-125 ${getCellColor(
+                        className={`aspect-square w-full rounded-[1px] sm:rounded-[2px] ${getCellColor(
                           day.count
                         )}`}
                         title={`${day.count} contributions on ${day.date}`}
@@ -116,7 +116,7 @@ export default function GithubContributionsSection({ githubStats }) {
                   </div>
                 ))}
               </div>
-            </div>
+            )}
           </div>
 
           {/* Language Distribution */}

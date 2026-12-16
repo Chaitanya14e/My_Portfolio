@@ -5,11 +5,11 @@ const API_BASE = (
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
     ...options,
+    headers: {
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...options.headers,
+    },
   });
 
   const data = await res.json().catch(() => ({}));
@@ -19,8 +19,31 @@ async function request(path, options = {}) {
   return data;
 }
 
-export function fetchPortfolioBootstrap() {
-  return request('/api/portfolio/bootstrap');
+const PORTFOLIO_CACHE_KEY = `portfolio-bootstrap-v1:${API_BASE}`;
+
+function isPortfolioPayload(data) {
+  return data && Array.isArray(data.projects) && Array.isArray(data.experiences) &&
+    Array.isArray(data.certifications);
+}
+
+export function readCachedPortfolio() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(PORTFOLIO_CACHE_KEY));
+    return isPortfolioPayload(cached) ? cached : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function fetchPortfolioBootstrap({ signal } = {}) {
+  const data = await request('/api/portfolio/bootstrap', { signal });
+  if (!isPortfolioPayload(data)) throw new Error('Portfolio data is unavailable.');
+  try {
+    localStorage.setItem(PORTFOLIO_CACHE_KEY, JSON.stringify(data));
+  } catch {
+    // The page still works when browser storage is unavailable.
+  }
+  return data;
 }
 
 export function syncGithubPortfolio() {

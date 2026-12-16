@@ -1,10 +1,15 @@
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar, ExternalLink, FileCheck2, MapPin } from 'lucide-react';
 
-export default function ExperienceSection({ experiences = [], onPreviewDoc }) {
+const summaries = {
+  'flyrank-backend-ai-intern': 'Built an embeddable lead-capture widget, grounded retrieval workflows, and LLM evaluations.',
+  'robotic-sir-web-dev-mentor': 'Mentored React developers, managed the website, and helped build a TypeScript CRM.',
+};
+
+export default function ExperienceSection({ experiences = [], loading, onPreviewDoc }) {
   return (
-    <section id="experience" className="portfolio-page min-h-screen flex flex-col justify-center py-24 border-b border-slate-800/60">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="experience" className="border-b border-slate-800/60 py-16 sm:py-24">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -17,10 +22,11 @@ export default function ExperienceSection({ experiences = [], onPreviewDoc }) {
             <span>Experience</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight">
-            Where I&apos;ve built &amp; mentored.
+            Internships &amp; mentorship
           </h2>
         </motion.div>
 
+        {loading && !experiences.length && <p role="status" className="text-sm text-slate-400">Loading experience…</p>}
         <div className="grid md:grid-cols-2 gap-6">
           {experiences.map((exp, idx) => (
             <motion.article
@@ -56,18 +62,7 @@ export default function ExperienceSection({ experiences = [], onPreviewDoc }) {
                   </span>
                 </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed">{exp.summary}</p>
-
-                {exp.highlights?.length > 0 && (
-                  <ul className="space-y-2">
-                    {exp.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#E2A856] shrink-0" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <p className="text-sm text-slate-300 leading-relaxed">{summaries[exp.slug] || exp.summary}</p>
 
                 {exp.technologies?.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -98,6 +93,7 @@ export default function ExperienceSection({ experiences = [], onPreviewDoc }) {
                               title: doc.title,
                               subtitle: `${exp.company} · ${exp.role}`,
                               previewUrl: doc.previewUrl,
+                              cloudinaryUrl: doc.cloudinaryUrl,
                               verifyUrl: doc.verifyUrl,
                               credentialId: doc.credentialId,
                             })

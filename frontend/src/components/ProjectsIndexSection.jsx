@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -11,25 +11,21 @@ const INDEX_CATEGORIES = [
   'Computer Vision',
 ];
 
-export default function ProjectsIndexSection({ projects = [], onSelectProject }) {
+export default function ProjectsIndexSection({ projects = [], loading, onSelectProject }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  // Show projects beyond top 3 by default in Index (or all matching when filtering a specific category)
-  const indexProjects = useMemo(() => {
-    const pool = selectedCategory === 'All' ? projects.slice(3) : projects.filter((p) => p.category === selectedCategory);
-    return pool;
-  }, [projects, selectedCategory]);
+  const indexProjects = selectedCategory === 'All' ? projects : projects.filter((p) => p.category === selectedCategory);
 
   return (
     <section
       id="index"
-      className="portfolio-page min-h-screen flex flex-col justify-center py-24 border-b border-slate-800/60"
+      className="border-b border-slate-800/60 py-16 sm:py-24"
     >
-      <div className="max-w-6xl w-full mx-auto px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         {/* Header + Filter Pills matching screenshot */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <h2 className="text-4xl sm:text-5xl font-light tracking-tight text-slate-50">
-            Index
+            Project index
           </h2>
 
           <div className="flex flex-wrap gap-2">
@@ -55,6 +51,11 @@ export default function ProjectsIndexSection({ projects = [], onSelectProject })
 
         {/* Clean editorial rows */}
         <div className="divide-y divide-slate-800/70 border-t border-b border-slate-800/70">
+          {indexProjects.length === 0 && (
+            <p role="status" className="py-5 text-sm text-slate-400">
+              {loading && !projects.length ? 'Loading more projects…' : 'No projects to show.'}
+            </p>
+          )}
           {indexProjects.map((project, idx) => {
             const displayNumber =
               selectedCategory === 'All'
