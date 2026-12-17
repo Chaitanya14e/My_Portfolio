@@ -65,22 +65,33 @@
   .featured-project-row,
   .featured-index-card {
     grid-area: 1 / 1;
-    transition: transform 160ms ease-out, visibility 160ms;
   }
 
   .featured-project-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    transform: translateX(calc((100% + 1rem) * var(--featured-progress)));
+    transform: translateX(calc(24% * var(--featured-progress)));
+    transition: transform 160ms ease-out, opacity 120ms ease-out, visibility 120ms;
   }
 
   .featured-index-card {
-    transform: translateX(calc((100% + 1rem) * (var(--featured-progress) - 1)));
-  }
-
-  .featured-projects[data-at-start="true"] .featured-index-card,
-  .featured-projects[data-at-end="true"] .featured-project-row {
+    transform: translateX(-1rem);
+    opacity: 0;
     visibility: hidden;
     pointer-events: none;
+  }
+
+  .featured-projects[data-at-end="true"] .featured-project-row {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .featured-projects[data-at-end="true"] .featured-index-card {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 160ms ease-out 160ms, opacity 160ms ease-out 160ms, visibility 0s 160ms;
   }
 }
 
@@ -90,7 +101,7 @@
   }
 
   .featured-project-row,
-  .featured-index-card {
+  .featured-projects[data-at-end="true"] .featured-index-card {
     transition: none;
   }
 }

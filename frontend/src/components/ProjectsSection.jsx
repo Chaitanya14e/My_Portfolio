@@ -59,7 +59,6 @@ export default function ProjectsSection({ featured, projectCount, onSelectProjec
           ref={panelRef}
           className="featured-projects grid gap-4 overflow-clip"
           style={{ '--featured-progress': progress }}
-          data-at-start={progress === 0}
           data-at-end={progress === 1}
         >
           <div className="featured-project-row grid gap-4">
