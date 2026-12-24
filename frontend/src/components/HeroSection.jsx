@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowRight, FileText, MapPin, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
@@ -160,65 +160,15 @@ export default function HeroSection({
             </motion.div>
           </motion.div>
 
-          {/* Right Animated 3D Neural Architecture Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-            style={{ perspective: 1100 }}
-          >
-            <motion.div
-              ref={cardRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-              style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-              className="relative rounded-3xl bg-[#0B0F17]/90 border border-slate-800/90 p-3 sm:p-4 shadow-[0_30px_90px_rgba(0,0,0,0.65)]"
-            >
-              {/* Subtle animated outer orbital border glow */}
-              <motion.div
-                animate={{ opacity: [0.35, 0.75, 0.35] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-[1px] rounded-3xl bg-gradient-to-br from-[#E2A856]/30 via-transparent to-sky-400/20 -z-10 blur-sm"
-              />
-
-              <div className="relative rounded-2xl overflow-hidden bg-[#080B11] aspect-[4/3]">
-                <motion.img
-                  src={heroVisual}
-                  decoding="async"
-                  fetchPriority="high"
-                  alt="Abstract neural data pipeline architecture"
-                  animate={{ scale: [1.02, 1.06, 1.02] }}
-                  transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-full h-full object-cover"
-                />
-
-                {/* Scanning horizontal shimmer overlay */}
-                <motion.div
-                  animate={{ y: ['-100%', '220%'] }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 2 }}
-                  className="pointer-events-none absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-[#E2A856]/10 to-transparent"
-                />
-
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B11] via-transparent to-transparent" />
-
-                {/* Clean metric strip overlaid at bottom */}
-                <div className="absolute bottom-3 inset-x-3 grid grid-cols-2 min-[480px]:grid-cols-4 gap-2">
-                  {highlights.map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-xl bg-[#080B11]/85 backdrop-blur-md border border-slate-800/80 px-2.5 py-2 text-center"
-                    >
-                      <div className="text-sm sm:text-base font-bold font-mono text-slate-50">
-                        {item.value}
-                      </div>
-                      <div className="text-[10px] text-slate-400 truncate">{item.label}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          {/* Right Dot-to-Laptop Visual (160 dots converging over ~6s) */}
+          <DotLaptopVisual
+            cardRef={cardRef}
+            handleMouseMove={handleMouseMove}
+            handleMouseLeave={handleMouseLeave}
+            rotateX={rotateX}
+            rotateY={rotateY}
+            highlights={highlights}
+          />
         </div>
       </div>
 
@@ -233,5 +183,120 @@ export default function HeroSection({
         <ArrowDown className="w-3.5 h-3.5" />
       </motion.a>
     </section>
+  );
+}
+
+function DotLaptopVisual({ cardRef, handleMouseMove, handleMouseLeave, rotateX, rotateY, highlights }) {
+  const canvasRef = useRef(null);
+  const [assembled, setAssembled] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = 520;
+    const H = 400;
+    canvas.width = W;
+    canvas.height = H;
+
+    // Generate 160 target points along the laptop screen + base outline
+    const targets = [];
+    for (let i = 0; i < 45; i++) targets.push({ x: 40 + (i / 44) * 440, y: 24 }); // top bezel
+    for (let i = 0; i < 45; i++) targets.push({ x: 40 + (i / 44) * 440, y: 332 }); // bottom bezel
+    for (let i = 0; i < 28; i++) targets.push({ x: 40, y: 24 + (i / 27) * 308 }); // left bezel
+    for (let i = 0; i < 28; i++) targets.push({ x: 480, y: 24 + (i / 27) * 308 }); // right bezel
+    for (let i = 0; i < 24; i++) targets.push({ x: 20 + (i / 23) * 480, y: 356 }); // laptop base
+
+    const particles = targets.map((t, idx) => ({
+      sx: Math.random() * W,
+      sy: Math.random() * H,
+      tx: t.x,
+      ty: t.y,
+      r: idx % 3 === 0 ? 2.4 : 1.7,
+      color: idx % 4 === 0 ? '#38BDF8' : idx % 5 === 0 ? '#E2A856' : '#10B981',
+    }));
+
+    const duration = 6000; // 6 seconds slow assembly
+    const start = performance.now();
+    let rafId = null;
+
+    const draw = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      ctx.clearRect(0, 0, W, H);
+
+      for (const p of particles) {
+        const x = p.sx + (p.tx - p.sx) * ease;
+        const y = p.sy + (p.ty - p.sy) * ease;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.45 + 0.55 * ease;
+        ctx.fill();
+      }
+
+      if (t > 0.75 && !assembled) {
+        setAssembled(true);
+      }
+      if (t < 1) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    rafId = requestAnimationFrame(draw);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [assembled]);
+
+  return (
+    <div className="lg:col-span-6 relative">
+      <canvas
+        ref={canvasRef}
+        className={`pointer-events-none absolute inset-0 z-20 h-full w-full transition-opacity duration-1000 ${
+          assembled ? 'opacity-25' : 'opacity-100'
+        }`}
+      />
+
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        className={`relative transition-all duration-[1800ms] ${
+          assembled ? 'opacity-100 scale-100' : 'opacity-20 scale-[0.97]'
+        }`}
+      >
+        <div className="relative rounded-t-2xl border-2 border-slate-700/90 bg-[#0B0F17] p-2.5 sm:p-3 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+          <div className="mx-auto mb-2 h-1.5 w-1.5 rounded-full bg-emerald-400/70" />
+          <div className="relative rounded-xl overflow-hidden bg-[#080B11] aspect-[4/3]">
+            <img
+              src={heroVisual}
+              decoding="async"
+              fetchPriority="high"
+              alt="Abstract neural data pipeline architecture"
+              className="w-full h-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080B11] via-transparent to-transparent" />
+
+            <div className="absolute bottom-3 inset-x-3 grid grid-cols-2 min-[480px]:grid-cols-4 gap-2">
+              {highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl bg-[#080B11]/85 backdrop-blur-md border border-slate-800/80 px-2.5 py-2 text-center"
+                >
+                  <div className="text-sm sm:text-base font-bold font-mono text-slate-50">
+                    {item.value}
+                  </div>
+                  <div className="text-[10px] text-slate-400 truncate">{item.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto h-3 w-[104%] -ml-[2%] rounded-b-xl bg-gradient-to-b from-slate-700 to-slate-800 shadow-lg" />
+        <div className="mx-auto h-1 w-20 rounded-b-md bg-slate-600" />
+      </motion.div>
+    </div>
   );
 }

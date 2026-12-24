@@ -9,6 +9,7 @@ import CertificationsSection from '../components/CertificationsSection';
 import ContactFooter from '../components/ContactFooter';
 import SectionRail from '../components/SectionRail';
 import { selectFeaturedProjects } from '../lib/featuredProjects';
+import { githubProjects } from '../lib/githubProjects';
 
 export default function HomePage({
   data,
@@ -18,9 +19,10 @@ export default function HomePage({
   onPreviewDoc,
   onSelectProject,
 }) {
-  const featured = selectFeaturedProjects(data.projects);
+  const allProjects = githubProjects;
+  const featured = selectFeaturedProjects(allProjects);
   const featuredNames = new Set(featured.map((project) => project.repoName));
-  const indexProjects = data.projects.filter((project) => !featuredNames.has(project.repoName));
+  const indexProjects = allProjects.filter((project) => !featuredNames.has(project.repoName));
 
   return (
     <main className="relative">

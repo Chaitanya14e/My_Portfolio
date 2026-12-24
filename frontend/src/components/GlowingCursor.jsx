@@ -1,73 +1,90 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
 
 export default function GlowingCursor() {
-  const [enabled, setEnabled] = useState(false);
-  const [hoveringInteractive, setHoveringInteractive] = useState(false);
-  const [visible, setVisible] = useState(false);
-
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
-
-  const haloX = useSpring(cursorX, { stiffness: 220, damping: 24, mass: 0.5 });
-  const haloY = useSpring(cursorY, { stiffness: 220, damping: 24, mass: 0.5 });
+  const haloRef = useRef(null);
+  const dotRef = useRef(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer || reducedMotion) return;
 
-    const timer = setTimeout(() => setEnabled(true), 0);
+    const halo = haloRef.current;
+    const dot = dotRef.current;
+    if (!halo || !dot) return;
 
-    const onMove = (e) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
-      setVisible(true);
+    let mouseX = -100;
+    let mouseY = -100;
+    let haloX = -100;
+    let haloY = -100;
+    let visible = false;
+    let hovering = false;
+    let rafId = null;
 
-      const target = e.target;
-      const isInteractive = Boolean(
-        target?.closest?.('a, button, input, textarea, [role="button"]')
-      );
-      setHoveringInteractive(isInteractive);
+    const render = () => {
+      haloX += (mouseX - haloX) * 0.2;
+      haloY += (mouseY - haloY) * 0.2;
+
+      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%) scale(${hovering ? 0.6 : 1})`;
+      halo.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) translate(-50%, -50%) scale(${hovering ? 1.65 : 1})`;
+
+      if (visible) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
     };
 
-    const onLeave = () => setVisible(false);
+    const onMove = (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      if (!visible) {
+        visible = true;
+        haloX = mouseX;
+        haloY = mouseY;
+        halo.style.opacity = '1';
+        dot.style.opacity = '1';
+        if (!rafId) rafId = requestAnimationFrame(render);
+      }
+
+      const isInteractive = Boolean(
+        e.target?.closest?.('a, button, input, textarea, [role="button"]')
+      );
+      if (isInteractive !== hovering) {
+        hovering = isInteractive;
+        halo.style.borderColor = hovering ? 'rgba(16, 185, 129, 0.75)' : 'rgba(16, 185, 129, 0.38)';
+        halo.style.backgroundColor = hovering ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.04)';
+      }
+    };
+
+    const onLeave = () => {
+      visible = false;
+      halo.style.opacity = '0';
+      dot.style.opacity = '0';
+    };
 
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
+
     return () => {
-      clearTimeout(timer);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('mouseleave', onLeave);
     };
-  }, [cursorX, cursorY]);
-
-  if (!enabled || !visible) return null;
+  }, []);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[90] overflow-hidden">
-      {/* Soft wide glowing aura */}
-      <motion.div
-        style={{ x: haloX, y: haloY, translateX: '-50%', translateY: '-50%' }}
-        animate={{
-          width: hoveringInteractive ? 74 : 44,
-          height: hoveringInteractive ? 74 : 44,
-          borderColor: hoveringInteractive
-            ? 'rgba(226, 168, 86, 0.75)'
-            : 'rgba(226, 168, 86, 0.38)',
-          backgroundColor: hoveringInteractive
-            ? 'rgba(226, 168, 86, 0.12)'
-            : 'rgba(226, 168, 86, 0.04)',
-        }}
-        transition={{ duration: 0.18 }}
-        className="fixed top-0 left-0 rounded-full border shadow-[0_0_28px_rgba(226,168,86,0.35)] backdrop-blur-[1px]"
+      <div
+        ref={haloRef}
+        style={{ opacity: 0, willChange: 'transform' }}
+        className="fixed top-0 left-0 w-11 h-11 rounded-full border border-emerald-500/40 bg-emerald-500/[0.04] transition-[opacity,border-color,background-color] duration-150"
       />
-
-      {/* Crisp glowing core dot */}
-      <motion.div
-        style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }}
-        animate={{ scale: hoveringInteractive ? 0.6 : 1 }}
-        className="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-[#E2A856] shadow-[0_0_14px_#E2A856,0_0_28px_rgba(226,168,86,0.8)]"
+      <div
+        ref={dotRef}
+        style={{ opacity: 0, willChange: 'transform' }}
+        className="fixed top-0 left-0 w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#10B981] transition-opacity duration-150"
       />
     </div>
   );

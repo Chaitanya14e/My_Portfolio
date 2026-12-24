@@ -4,6 +4,7 @@ import { fetchPortfolioBootstrap, readCachedPortfolio } from './lib/api';
 import Navbar from './components/Navbar';
 import AmbientBackground from './components/AmbientBackground';
 import GlowingCursor from './components/GlowingCursor';
+import LoadingScreen from './components/LoadingScreen';
 import DocumentModal from './components/DocumentModal';
 import ProjectModal from './components/ProjectModal';
 import ChatbotWidget from './components/ChatbotWidget';
@@ -25,6 +26,7 @@ export default function App() {
   const [previewDoc, setPreviewDoc] = useState(null);
   const [selectedProject, setSelectedProject] = useState(null);
   const [chatOpen, setChatOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
 
   const loadPortfolio = useCallback((signal) => fetchPortfolioBootstrap({ signal })
     .then((payload) => {
@@ -64,6 +66,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen relative text-slate-100">
+        {showIntro && <LoadingScreen onComplete={() => setShowIntro(false)} />}
         <GlowingCursor />
         <AmbientBackground />
         <Navbar

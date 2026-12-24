@@ -14,12 +14,12 @@ const chatLimiter = rateLimit({
 });
 
 const chatRequestSchema = z.object({
-  message: z.string().trim().min(1, 'Message cannot be empty').max(600, 'Message is too long'),
+  message: z.string().trim().min(1, 'Message cannot be empty').max(2000, 'Message is too long'),
   history: z
     .array(
       z.object({
         role: z.enum(['user', 'assistant']),
-        content: z.string().max(1200),
+        content: z.string().max(10000),
       })
     )
     .max(8)
