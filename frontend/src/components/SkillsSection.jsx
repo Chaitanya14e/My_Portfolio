@@ -10,7 +10,7 @@ const CATEGORY_META = [
   {
     name: 'AI & ML',
     accent: 'text-[#1fd8a0] border-[#1fd8a0]/60',
-    keywords: ['pytorch', 'langchain', 'rag', 'llm', 'nlp', 'yolov8', 'efficientnet', 'bigru', 'computer vision', 'ollama', 'vector', 'weaviate', 'ai', 'ml'],
+    keywords: ['pytorch', 'langchain', 'rag', 'llm', 'nlp', 'yolov8', 'efficientnet', 'bigru', 'computer vision', 'ollama', 'vector', 'weaviate', 'ai', 'ml', 'document parsing', 'video processing', 'evidence'],
   },
   {
     name: 'Backend & Data',
@@ -30,10 +30,11 @@ const CATEGORY_META = [
 ];
 
 const DEFAULT_SKILLS = [
-  'Python', 'Java 17', 'JavaScript', 'TypeScript', 'SQL',
+  'Python', 'Java 17', 'JavaScript', 'TypeScript', 'SQL', 'HTML/CSS',
   'FastAPI', 'React', 'Node.js', 'Express.js', 'PyTorch',
-  'LangChain', 'RAG Pipelines', 'YOLOv8', 'NLP & LLMs', 'Ollama',
-  'PostgreSQL', 'MongoDB', 'Docker', 'REST APIs', 'JWT',
+  'LangChain', 'RAG Pipelines', 'AI Agents', 'YOLOv8', 'EfficientNet-B0', 'BiGRU',
+  'NLP & LLMs', 'Document Parsing', 'Video Processing', 'Ollama',
+  'PostgreSQL', 'MongoDB', 'Docker', 'REST APIs', 'JWT', 'Web Scraping',
   'Tailwind CSS', 'Git & GitHub', 'Linux', 'Vercel',
   'Data Structures', 'Algorithms', 'System Design', 'HNSW & KD-Tree', 'Vector Databases',
 ];

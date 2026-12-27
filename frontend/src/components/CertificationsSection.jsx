@@ -1,7 +1,27 @@
 import { motion } from 'framer-motion';
 import { Award, ExternalLink, Eye, ShieldCheck } from 'lucide-react';
 
+const EXTRA_CERTIFICATIONS = [
+  {
+    slug: 'suraksha-hackathon-certificate',
+    title: 'Suraksha Hackathon Certificate',
+    issuer: 'Suraksha Hackathon',
+    category: 'Hackathon',
+    issuedDate: 'Dec 2026',
+    previewUrl:
+      'https://res.cloudinary.com/gcpfq4il/image/upload/v1798360587/portfolio/certifications/suraksha_hackathon_certificate.jpg',
+    cloudinaryUrl:
+      'https://res.cloudinary.com/gcpfq4il/image/upload/v1798360587/portfolio/certifications/suraksha_hackathon_certificate.pdf',
+  },
+];
+
 export default function CertificationsSection({ certifications = [], loading, onPreviewDoc }) {
+  const existingSlugs = new Set(certifications.map((c) => c.slug));
+  const allCertifications = [
+    ...EXTRA_CERTIFICATIONS.filter((c) => !existingSlugs.has(c.slug)),
+    ...certifications,
+  ];
+
   return (
     <section id="credentials" className="border-b border-slate-800/60 py-16 sm:py-24">
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
@@ -21,9 +41,9 @@ export default function CertificationsSection({ certifications = [], loading, on
           </h2>
         </motion.div>
 
-        {loading && !certifications.length && <p role="status" className="text-sm text-slate-400">Loading certifications…</p>}
+        {loading && !allCertifications.length && <p role="status" className="text-sm text-slate-400">Loading certifications…</p>}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert, idx) => (
+          {allCertifications.map((cert, idx) => (
             <motion.article
               key={cert.slug || idx}
               initial={{ opacity: 0, y: 16 }}

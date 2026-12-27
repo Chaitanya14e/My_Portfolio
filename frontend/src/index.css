@@ -143,3 +143,41 @@
   animation: marquee-rtl 32s linear infinite;
   will-change: transform;
 }
+
+@keyframes floor-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 44px;
+  }
+}
+
+.about-dotted-floor {
+  background-image: radial-gradient(rgba(31, 216, 160, 0.24) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  transform: perspective(560px) rotateX(68deg) scale(1.6);
+  transform-origin: center bottom;
+  animation: floor-drift 10s linear infinite;
+}
+
+@keyframes card-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.animate-card-sweep {
+  animation: card-sweep 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-dotted-floor,
+  .animate-card-sweep,
+  .animate-marquee-rtl {
+    animation: none !important;
+  }
+}

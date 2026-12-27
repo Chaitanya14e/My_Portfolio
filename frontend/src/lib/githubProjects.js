@@ -11,8 +11,55 @@ export const githubProjects = [
       'Cosine, Euclidean, and Manhattan distance metrics',
     ],
     techStack: ['Java 17', 'HNSW', 'KD-Tree', 'Ollama'],
+    imageUrl:
+      'https://res.cloudinary.com/gcpfq4il/image/upload/v1798360085/portfolio/projects/vector_db.png',
     githubUrl: 'https://github.com/Chaitanya14e/vector_db',
-    pushedAt: '2026-09-01T00:00:00Z',
+    pushedAt: '2026-12-01T14:40:24Z',
+  },
+  {
+    repoName: 'AI_Video_Assistant',
+    curatedTitle: 'AI Video Assistant',
+    category: 'AI & LLM',
+    tagline: 'Interactive AI assistant for analyzing and querying video content.',
+    description:
+      'Built an AI-powered video assistant in JavaScript for processing transcripts, extracting context, and answering grounded questions about videos.',
+    architectureHighlights: [
+      'Automated video context and transcript extraction',
+      'Interactive Q&A interface with grounded responses',
+    ],
+    techStack: ['JavaScript', 'AI', 'Video Processing', 'RAG'],
+    imageUrl:
+      'https://res.cloudinary.com/gcpfq4il/image/upload/v1798360086/portfolio/projects/video_assistant.png',
+    githubUrl: 'https://github.com/Chaitanya14e/AI_Video_Assistant',
+    pushedAt: '2026-12-14T13:35:09Z',
+  },
+  {
+    repoName: 'Kathan-AI-Case-Investigator-Platform',
+    curatedTitle: 'Kathan AI Case Investigator',
+    category: 'AI & LLM',
+    tagline: 'AI-assisted investigation platform correlating statements with digital evidence.',
+    description:
+      'Breaks statements into time-bound claims and correlates them with digital evidence (CDR, GPS, Wi-Fi, device logs, CCTV) with explainable findings, human review, and a full audit trail.',
+    architectureHighlights: [
+      'Claim decomposition & evidence correlation engine',
+      'Explainable findings, human review & full audit trail',
+    ],
+    techStack: ['Python', 'AI Agents', 'Evidence Analysis', 'FastAPI'],
+    imageUrl:
+      'https://res.cloudinary.com/gcpfq4il/image/upload/v1798360088/portfolio/projects/kathan.png',
+    githubUrl: 'https://github.com/Chaitanya14e/Kathan-AI-Case-Investigator-Platform',
+    pushedAt: '2026-12-27T07:51:52Z',
+  },
+  {
+    repoName: 'Suraksha_Hackathon',
+    curatedTitle: 'Suraksha Hackathon',
+    category: 'AI & LLM',
+    tagline: 'Safety-focused Python application built during Suraksha Hackathon.',
+    description: 'Rapid hackathon build focused on safety workflows and intelligent assistance.',
+    architectureHighlights: ['End-to-end hackathon prototype', 'Python backend workflow'],
+    techStack: ['Python', 'AI'],
+    githubUrl: 'https://github.com/Chaitanya14e/Suraksha_Hackathon',
+    pushedAt: '2026-12-23T11:09:11Z',
   },
   {
     repoName: 'NTCCProject',
@@ -27,7 +74,7 @@ export const githubProjects = [
     ],
     techStack: ['PyTorch', 'YOLOv8', 'EfficientNet-B0', 'BiGRU'],
     githubUrl: 'https://github.com/Chaitanya14e/NTCCProject',
-    pushedAt: '2026-08-15T00:00:00Z',
+    pushedAt: '2026-07-03T11:50:11Z',
   },
   {
     repoName: 'Lead-Capture_Platform',
@@ -42,18 +89,7 @@ export const githubProjects = [
     ],
     techStack: ['Python', 'FastAPI', 'RAG'],
     githubUrl: 'https://github.com/Chaitanya14e/Lead-Capture_Platform',
-    pushedAt: '2026-09-22T12:06:07Z',
-  },
-  {
-    repoName: 'AI_Video_Assistant',
-    curatedTitle: 'AI Video Assistant',
-    category: 'AI & LLM',
-    tagline: 'Interactive AI assistant for analyzing and querying video content.',
-    description: 'Built an AI-powered video assistant in JavaScript for processing and answering questions about video streams.',
-    architectureHighlights: ['Automated video context extraction', 'Interactive Q&A interface'],
-    techStack: ['JavaScript', 'AI', 'Video Processing'],
-    githubUrl: 'https://github.com/Chaitanya14e/AI_Video_Assistant',
-    pushedAt: '2026-10-01T00:00:00Z',
+    pushedAt: '2026-09-22T12:06:03Z',
   },
   {
     repoName: 'Doc_Analyzer',
@@ -64,7 +100,7 @@ export const githubProjects = [
     architectureHighlights: ['Automated text extraction pipeline', 'Structured document analysis'],
     techStack: ['Python', 'NLP', 'Document Parsing'],
     githubUrl: 'https://github.com/Chaitanya14e/Doc_Analyzer',
-    pushedAt: '2026-09-15T00:00:00Z',
+    pushedAt: '2026-11-13T13:10:22Z',
   },
   {
     repoName: 'Notes_Analyzer',
@@ -75,7 +111,7 @@ export const githubProjects = [
     architectureHighlights: ['Structured note summarization', 'Key concept extraction'],
     techStack: ['Python', 'NLP'],
     githubUrl: 'https://github.com/Chaitanya14e/Notes_Analyzer',
-    pushedAt: '2026-09-10T00:00:00Z',
+    pushedAt: '2026-11-27T17:31:26Z',
   },
   {
     repoName: 'Portfolio_Chatbot',
@@ -87,7 +123,7 @@ export const githubProjects = [
     techStack: ['Python', 'LLM', 'Vercel'],
     githubUrl: 'https://github.com/Chaitanya14e/Portfolio_Chatbot',
     liveUrl: 'https://portfolio-chatbot-ten-theta.vercel.app',
-    pushedAt: '2026-08-20T00:00:00Z',
+    pushedAt: '2026-11-16T10:51:01Z',
   },
   {
     repoName: 'crm_frontend',
@@ -99,7 +135,7 @@ export const githubProjects = [
     techStack: ['TypeScript', 'React', 'Vercel'],
     githubUrl: 'https://github.com/Robotic-Sir/crm_frontend',
     liveUrl: 'https://crm-frontend-silk-phi.vercel.app',
-    pushedAt: '2026-08-10T00:00:00Z',
+    pushedAt: '2026-10-30T12:27:09Z',
   },
   {
     repoName: 'Youtube-App-',
@@ -111,7 +147,7 @@ export const githubProjects = [
     techStack: ['JavaScript', 'React', 'Vercel'],
     githubUrl: 'https://github.com/Chaitanya14e/Youtube-App-',
     liveUrl: 'https://youtube-app-eta-beige.vercel.app',
-    pushedAt: '2026-07-25T00:00:00Z',
+    pushedAt: '2026-10-23T12:58:54Z',
   },
   {
     repoName: 'Polite_Scraper_Assignment',
@@ -122,7 +158,7 @@ export const githubProjects = [
     architectureHighlights: ['Robots.txt compliance & rate limiting', 'Resilient retry & parsing pipeline'],
     techStack: ['Python', 'Web Scraping', 'Async'],
     githubUrl: 'https://github.com/Chaitanya14e/Polite_Scraper_Assignment',
-    pushedAt: '2026-07-15T00:00:00Z',
+    pushedAt: '2026-09-20T15:41:12Z',
   },
   {
     repoName: 'FastAPI_Auth',
@@ -133,7 +169,7 @@ export const githubProjects = [
     architectureHighlights: ['JWT access & refresh flow', 'Pydantic request validation'],
     techStack: ['Python', 'FastAPI', 'JWT'],
     githubUrl: 'https://github.com/Chaitanya14e/FastAPI_Auth',
-    pushedAt: '2026-07-05T00:00:00Z',
+    pushedAt: '2026-09-19T17:39:58Z',
   },
   {
     repoName: 'FlyRank_Backend_Assignment',
@@ -144,7 +180,7 @@ export const githubProjects = [
     architectureHighlights: ['Modular service architecture', 'Validated API contracts'],
     techStack: ['Python', 'FastAPI', 'REST API'],
     githubUrl: 'https://github.com/Chaitanya14e/FlyRank_Backend_Assignment',
-    pushedAt: '2026-06-28T00:00:00Z',
+    pushedAt: '2026-09-19T15:41:31Z',
   },
   {
     repoName: 'Complaint_Management_System',
@@ -155,7 +191,7 @@ export const githubProjects = [
     architectureHighlights: ['Ticket lifecycle tracking', 'Role-based dashboard'],
     techStack: ['JavaScript', 'Node.js', 'React'],
     githubUrl: 'https://github.com/VaibhavMalik32/Complaint_Management_System',
-    pushedAt: '2026-06-15T00:00:00Z',
+    pushedAt: '2026-10-23T07:30:16Z',
   },
   {
     repoName: 'FastAPI_CRUD_API',
@@ -166,7 +202,7 @@ export const githubProjects = [
     architectureHighlights: ['OpenAPI/Swagger auto-docs', 'Pydantic schema validation'],
     techStack: ['Python', 'FastAPI', 'REST'],
     githubUrl: 'https://github.com/Chaitanya14e/FastAPI_CRUD_API',
-    pushedAt: '2026-06-01T00:00:00Z',
+    pushedAt: '2026-07-18T05:20:36Z',
   },
   {
     repoName: 'LoanS',
@@ -177,6 +213,6 @@ export const githubProjects = [
     architectureHighlights: ['Interactive EMI & schedule calculator', 'Clean client-side state'],
     techStack: ['JavaScript', 'HTML', 'CSS'],
     githubUrl: 'https://github.com/Chaitanya14e/LoanS',
-    pushedAt: '2026-05-15T00:00:00Z',
+    pushedAt: '2025-10-09T18:29:17Z',
   },
 ];
