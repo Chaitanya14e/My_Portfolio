@@ -11,7 +11,7 @@ import { Certification } from '../models/Certification.js';
 import { GithubStats } from '../models/GithubStats.js';
 
 const STRICT_REFUSAL =
-  "Sorry, I couldn't tell you about this. I only answer questions related to Chaitanya Arora's portfolio, experience, projects, skills, education, and certifications.";
+  "I don't know anything about this. I can only answer questions about Chaitanya Arora's portfolio, experience, projects, skills, education, and certifications.";
 
 const ChatGraphState = Annotation.Root({
   question: Annotation({ reducer: (_, y) => y, default: () => '' }),
