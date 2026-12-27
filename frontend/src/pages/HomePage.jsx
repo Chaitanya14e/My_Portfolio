@@ -39,7 +39,12 @@ export default function HomePage({
       <ProjectsSection featured={featured} projectCount={featured.length + indexProjects.length} onSelectProject={onSelectProject} />
       <ProjectsIndexSection projects={indexProjects} loading={loading} onSelectProject={onSelectProject} />
       <GithubContributionsSection githubStats={data.githubStats} />
-      <SkillsSection profile={data.profile} />
+      <SkillsSection
+        profile={data.profile}
+        projects={allProjects}
+        experiences={data.experiences}
+        onSelectProject={onSelectProject}
+      />
       <CertificationsSection certifications={data.certifications} loading={loading} onPreviewDoc={onPreviewDoc} />
       <ContactFooter profile={data.profile} onOpenChat={onOpenChat} />
     </main>
