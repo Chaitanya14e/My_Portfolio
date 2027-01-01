@@ -35,15 +35,28 @@ export function readCachedPortfolio() {
   }
 }
 
-export async function fetchPortfolioBootstrap({ signal } = {}) {
-  const data = await request('/api/portfolio/bootstrap', { signal });
-  if (!isPortfolioPayload(data)) throw new Error('Portfolio data is unavailable.');
-  try {
-    localStorage.setItem(PORTFOLIO_CACHE_KEY, JSON.stringify(data));
-  } catch {
-    // The page still works when browser storage is unavailable.
+export async function fetchPortfolioBootstrap({ signal, retries = 2 } = {}) {
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const data = await request('/api/portfolio/bootstrap', { signal });
+      if (!isPortfolioPayload(data)) throw new Error('Portfolio data is unavailable.');
+      try {
+        localStorage.setItem(PORTFOLIO_CACHE_KEY, JSON.stringify(data));
+      } catch {
+        // The page still works when browser storage is unavailable.
+      }
+      return data;
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      lastError = err;
+      if (attempt < retries) {
+        // Wait for Render free-tier cold start before retrying
+        await new Promise((resolve) => setTimeout(resolve, 4000));
+      }
+    }
   }
-  return data;
+  throw lastError;
 }
 
 export function syncGithubPortfolio() {
